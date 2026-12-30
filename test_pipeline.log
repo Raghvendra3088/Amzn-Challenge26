@@ -1,0 +1,62 @@
+[1/4] Running Preprocess on Test Data...
+Processing test_source1.tsv...
+Saved to /DATA/raghvendra3088/amazon_ml_challenge/dataset/test/cleaned_test_source1.tsv
+Processing test_source2.tsv...
+Saved to /DATA/raghvendra3088/amazon_ml_challenge/dataset/test/cleaned_test_source2.tsv
+Processing test_source3.tsv...
+Saved to /DATA/raghvendra3088/amazon_ml_challenge/dataset/test/cleaned_test_source3.tsv
+[2/4] Running GPU Blocking on Test Data...
+Loading data from /DATA/raghvendra3088/amazon_ml_challenge/dataset/test via cuDF...
+
+Processing country: US
+--- Blocking against S2 ---
+  -> cuML Vectorizing index text (1871330 records)...
+Traceback (most recent call last):
+  File "/DATA/raghvendra3088/amazon_ml_challenge/code/business_entity_resolution/src/blocking.py", line 142, in <module>
+    main()
+  File "/DATA/raghvendra3088/amazon_ml_challenge/code/business_entity_resolution/src/blocking.py", line 88, in main
+    cands_s2 = process_country(s1_c, s2_c, k=30, threshold=0.2)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/code/business_entity_resolution/src/blocking.py", line 15, in process_country
+    tfidf_index = vectorizer.fit_transform(target_text)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cuml/feature_extraction/_tfidf_vectorizer.py", line 262, in fit_transform
+    X = super().fit_transform(raw_documents)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cuml/feature_extraction/_vectorizers.py", line 661, in fit_transform
+    count_df = self._count_vocab(tokenized_df)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cuml/feature_extraction/_vectorizers.py", line 524, in _count_vocab
+    tokenized_df["token"] = tokenized_df["token"].astype("category")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/series.py", line 2189, in astype
+    return super().astype(dtype, copy, errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/indexed_frame.py", line 5382, in astype
+    raise e
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/indexed_frame.py", line 5379, in astype
+    return super().astype(dtype, copy)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/frame.py", line 498, in astype
+    ca = self._data._from_columns_like_self(casted, verify=False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/column_accessor.py", line 284, in _from_columns_like_self
+    data=dict(zip(self.names, columns, strict=True)),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/frame.py", line 495, in <genexpr>
+    col.astype(dtype.get(col_name, col.dtype), copy=copy)
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/column/column.py", line 2309, in astype
+    result = self.as_categorical_column(dtype)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/column/column.py", line 2366, in as_categorical_column
+    codes = self._label_encoding(cats=cats)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/column/column.py", line 2875, in _label_encoding
+    plc_codes = sorting.sort_by_key(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/DATA/raghvendra3088/amazon_ml_challenge/venv/lib/python3.12/site-packages/cudf/core/_internals/sorting.py", line 183, in sort_by_key
+    return func(
+           ^^^^^
+  File "pylibcudf/sorting.pyx", line 381, in pylibcudf.sorting.stable_sort_by_key
+  File "pylibcudf/sorting.pyx", line 420, in pylibcudf.sorting.stable_sort_by_key
+MemoryError: std::bad_alloc: out_of_memory: CUDA error (failed to allocate 2330854911 bytes) at: /__w/rmm/rmm/cpp/src/mr/cuda_memory_resource.cpp:26: cudaErrorMemoryAllocation out of memory

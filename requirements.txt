@@ -1,0 +1,8 @@
+pandas
+scikit-learn
+rapidfuzz
+xgboost
+lightgbm
+tqdm
+faiss-gpu
+faiss-gpu
